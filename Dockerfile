@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 ARG BUILD_DATE=unknown
-FROM oven/bun:1.3.13-alpine@sha256:4de475389889577f346c636f956b42a5c31501b654664e9ae5726f94d7bb5349 AS builder
+FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS builder
 
 ARG BUILD_DATE
 WORKDIR /app
@@ -16,7 +16,7 @@ COPY frontend ./frontend
 COPY backend ./backend
 RUN bun run build
 
-FROM oven/bun:1.3.13-alpine@sha256:4de475389889577f346c636f956b42a5c31501b654664e9ae5726f94d7bb5349 AS runtime
+FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS runtime
 
 ARG BUILD_DATE
 RUN apk upgrade --no-cache
